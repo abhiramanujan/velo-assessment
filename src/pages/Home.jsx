@@ -6,7 +6,7 @@ import { FaWallet, FaStore, FaMoneyBillWave, FaExchangeAlt, FaChartLine, FaLock,
 import { SiEthereum } from 'react-icons/si';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 
-function Home() {
+function Home({ connectWallet, account, connecting }) {
   const [openSections, setOpenSections] = useState({});
 
   const featuredProperties = [
@@ -215,7 +215,7 @@ function Home() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[450px] md:h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"
@@ -225,9 +225,9 @@ function Home() {
           <div className="absolute inset-0 glass-hero" />
         </div>
 
-        <div className="relative container text-center text-white space-y-8">
+        <div className="relative container text-center text-white px-4">
           <motion.div
-            className="glass-section p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
+            className="glass-section p-4 sm:p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -241,7 +241,7 @@ function Home() {
               Invest and Trade in Real Estate with Cryptocurrency
             </motion.h1>
             <motion.p
-              className="text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md"
+              className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -383,7 +383,7 @@ function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="bg-gradient-to-br from-sapphire-50 to-platinum-100 pt-16">
+      <section className="bg-gradient-to-br from-sapphire-50 to-platinum-100 py-16">
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Why Choose GoldenProp</h2>
@@ -425,12 +425,21 @@ function Home() {
               >
                 Browse Properties
               </Link>
-              <button
-                className="btn bg-gradient-to-r from-primary-700 to-primary-800 hover:from-primary-800 hover:to-primary-900"
-              >
-                <FaWallet className="mr-2" />
-                Connect Wallet
-              </button>
+              {account ? (
+                <div className="btn bg-gradient-to-r from-primary-700 to-primary-800 cursor-default flex items-center">
+                  <FaWallet className="mr-2" />
+                  <span className="font-mono text-sm">{`${account.slice(0, 6)}...${account.slice(-4)}`}</span>
+                </div>
+              ) : (
+                <button
+                  className="btn bg-gradient-to-r from-primary-700 to-primary-800 hover:from-primary-800 hover:to-primary-900"
+                  onClick={connectWallet}
+                  disabled={connecting}
+                >
+                  <FaWallet className="mr-2" />
+                  {connecting ? 'Connecting...' : 'Connect Wallet'}
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -546,8 +555,8 @@ function Home() {
       {/* Discord CTA */}
       <section className="py-12 bg-primary-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
-            <div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="mb-8 lg:mb-0">
               <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
                 Join Our Community
               </h2>
@@ -593,7 +602,7 @@ function Home() {
               </dl>
             </div>
 
-            <div className="mt-12 lg:mt-0 flex justify-center">
+            <div className="flex justify-center">
               <div className="bg-white rounded-lg shadow-xl p-8 max-w-sm w-full">
                 <h3 className="text-2xl font-bold text-gray-900 text-center mb-6">
                   Join Discord

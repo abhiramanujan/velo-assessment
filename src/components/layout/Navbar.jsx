@@ -1,8 +1,13 @@
+import { FaWallet } from 'react-icons/fa';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 
-function Navbar() {
+function truncateAddress(address) {
+  return `${address.slice(0, 6)}...${address.slice(-4)}`;
+}
+
+function Navbar({ account, connecting, connectWallet }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigation = [
@@ -39,11 +44,17 @@ function Navbar() {
                 <span className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
               </Link>
             ))}
-            <button
-              className="btn"
-            >
-              Connect
-            </button>
+
+            {account ? (
+              <div className="flex items-center gap-2 btn cursor-default">
+                <FaWallet />
+                <span className="font-mono text-sm">{truncateAddress(account)}</span>
+              </div>
+            ) : (
+              <button className="btn" onClick={connectWallet} disabled={connecting}>
+                {connecting ? 'Connecting...' : 'Connect'}
+              </button>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -72,12 +83,22 @@ function Navbar() {
                   {item.name}
                 </Link>
               ))}
-              <button
-                className="block mx-2 mt-2 px-3 py-2 text-base font-medium btn w-auto"
-                onClick={() => setIsOpen(false)}
-              >
-                Connect
-              </button>
+
+              {/* Mobile: show address or connect button */}
+              {account ? (
+                <div className="flex items-center gap-2 mx-2 mt-2 px-3 py-2 btn w-auto cursor-default">
+                  <FaWallet />
+                  <span className="font-mono text-sm">{truncateAddress(account)}</span>
+                </div>
+              ) : (
+                <button
+                  className="block mx-2 mt-2 px-3 py-2 text-base font-medium btn w-auto"
+                  onClick={() => { connectWallet(); setIsOpen(false); }}
+                  disabled={connecting}
+                >
+                  {connecting ? 'Connecting...' : 'Connect'}
+                </button>
+              )}
             </div>
           </div>
         )}
