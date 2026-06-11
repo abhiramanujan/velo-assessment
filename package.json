@@ -57,7 +57,11 @@
     "client": "react-app-rewired start",
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
-    "eject": "echo \"Not Support eject\""
+    "eject": "echo \"Not Support eject\"",
+    "test:server": "jest --testPathPattern=server --forceExit"
+  },
+  "jest": {
+    "testEnvironment": "node"
   },
   "eslintConfig": {
     "extends": [

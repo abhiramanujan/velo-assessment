@@ -18,8 +18,8 @@ const corsOptions = {
 };
 
 app.use(express.static(path.join(__dirname, 'uploads')));
-
 app.use(cors(corsOptions));
+app.use(express.json());
 
 // Routing
 const users = require('./routes/users');
@@ -62,6 +62,11 @@ app.use('/api/email', email);
 
 const PORT = process.env.PORT || 5001;
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Guard prevents port binding when app is imported by tests
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
